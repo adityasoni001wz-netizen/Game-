@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Laxmi ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  font-family: Arial;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  position: absolute;
+  top: 10px;
+  width: 100%;
+}
+
+#score {
+  position: absolute;
+  top: 50px;
+  width: 100%;
+  font-size: 20px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+#message {
+  display: none;
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  font-size: 30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>💖 Catch My Hearts Laxmi 💖</h1>
+<div id="score">Score: 0</div>
+
+<div id="message">
+🎉 Happy Birthday Laxmi ❤️<br>
+You caught my heart forever 💕
+</div>
+
+<script>
+let score = 0;
+
+function createHeart() {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "0px";
+
+  document.body.appendChild(heart);
+
+  let fall = setInterval(() => {
+    heart.style.top = heart.offsetTop + 5 + "px";
+
+    if (heart.offsetTop > window.innerHeight) {
+      heart.remove();
+      clearInterval(fall);
+    }
+  }, 30);
+
+  heart.onclick = function() {
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+    heart.remove();
+    clearInterval(fall);
+
+    if (score >= 10) {
+      document.getElementById("message").style.display = "block";
+    }
+  }
+}
+
+setInterval(createHeart, 800);
+</script>
+
+</body>
+</html>
